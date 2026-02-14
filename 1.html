@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bank Account Demo</title>
+
+<style>
+    body{
+        font-family: Arial;
+        background:#f4f6f8;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .container{
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        width:350px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2{
+        text-align:center;
+    }
+
+    input, button{
+        width:100%;
+        padding:10px;
+        margin:6px 0;
+        border-radius:6px;
+        border:1px solid #ccc;
+    }
+
+    button{
+        background:#007bff;
+        color:white;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+
+    #output{
+        margin-top:15px;
+        background:#eee;
+        padding:10px;
+        border-radius:6px;
+        height:120px;
+        overflow:auto;
+        font-size:14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Bank Account</h2>
+
+    <input type="number" id="depositAmount" placeholder="Enter deposit amount">
+    <button onclick="depositMoney()">Deposit</button>
+
+    <input type="number" id="withdrawAmount" placeholder="Enter withdraw amount">
+    <button onclick="withdrawMoney()">Withdraw</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+    //  BankAccount Class
+    class BankAccount {
+        constructor(accountNumber, balance){
+            this.accountNumber = accountNumber;
+            this.balance = balance;
+        }
+
+        deposit(amount){
+            this.balance += amount;
+            log(`₹${amount} deposited. New Balance: ₹${this.balance}`);
+        }
+
+        withdraw(amount){
+            if(amount > this.balance){
+                log(" Insufficient Balance!");
+            } else {
+                this.balance -= amount;
+                log(`₹${amount} withdrawn. New Balance: ₹${this.balance}`);
+            }
+        }
+    }
+
+    // Creating Instances
+    const account1 = new BankAccount(101, 5000);
+    const account2 = new BankAccount(102, 3000);
+
+    // We'll use account1 for demo
+    let currentAccount = account1;
+
+    function depositMoney(){
+        let amount = Number(document.getElementById("depositAmount").value);
+        currentAccount.deposit(amount);
+    }
+
+    function withdrawMoney(){
+        let amount = Number(document.getElementById("withdrawAmount").value);
+        currentAccount.withdraw(amount);
+    }
+
+    function log(message){
+        document.getElementById("output").innerHTML += message + "<br>";
+    }
+
+    // Initial demo actions
+    log("Account Created: " + currentAccount.accountNumber);
+    currentAccount.deposit(1000);
+    currentAccount.withdraw(500);
+</script>
+
+</body>
+</html>

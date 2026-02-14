@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Person Class Demo</title>
+
+<style>
+    body{
+        font-family: Arial;
+        background:#f5f5f5;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .card{
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        width:320px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+        text-align:center;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        background:#007bff;
+        color:white;
+        border:none;
+        border-radius:6px;
+        font-weight:bold;
+        cursor:pointer;
+        margin-top:10px;
+    }
+
+    #output{
+        margin-top:15px;
+        background:#eee;
+        padding:10px;
+        border-radius:6px;
+        min-height:90px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Person Details</h2>
+    <button onclick="showPeople()">Show Persons</button>
+    <div id="output"></div>
+</div>
+
+<script>
+//  Person Class
+class Person {
+    constructor(name, age, country){
+        this.name = name;
+        this.age = age;
+        this.country = country;
+    }
+
+    displayDetails(){
+        return `Name: ${this.name} <br> Age: ${this.age} <br> Country: ${this.country} <br><br>`;
+    }
+}
+
+//  Creating Instances
+const person1 = new Person("Rahul", 22, "India");
+const person2 = new Person("John", 28, "USA");
+
+function showPeople(){
+    document.getElementById("output").innerHTML =
+        person1.displayDetails() + person2.displayDetails();
+}
+</script>
+
+</body>
+</html>

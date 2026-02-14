@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vehicle & Car Class Demo</title>
+
+<style>
+    body{
+        font-family: Arial;
+        background:#eef2f7;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .box{
+        background:white;
+        padding:25px;
+        width:360px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2{ text-align:center; }
+
+    input, button{
+        width:100%;
+        padding:10px;
+        margin:6px 0;
+        border-radius:6px;
+        border:1px solid #ccc;
+    }
+
+    button{
+        background:#28a745;
+        color:white;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    #output{
+        margin-top:15px;
+        background:#f1f1f1;
+        padding:10px;
+        border-radius:6px;
+        height:120px;
+        overflow:auto;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Create Car</h2>
+
+    <input id="make" placeholder="Make (Toyota)">
+    <input id="model" placeholder="Model (Fortuner)">
+    <input id="year" placeholder="Year (2022)">
+    <input id="doors" placeholder="Number of Doors">
+
+    <button onclick="createCar()">Create Car</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+//  Parent Class
+class Vehicle {
+    constructor(make, model, year){
+        this.make = make;
+        this.model = model;
+        this.year = year;
+    }
+
+    displayDetails(){
+        return `Vehicle: ${this.year} ${this.make} ${this.model}`;
+    }
+}
+
+//  Child Class (Inheritance)
+class Car extends Vehicle {
+    constructor(make, model, year, doors){
+        super(make, model, year); // call parent constructor
+        this.doors = doors;
+    }
+
+    //  Method Override
+    displayDetails(){
+        return `${this.year} ${this.make} ${this.model} - Doors: ${this.doors}`;
+    }
+}
+
+function createCar(){
+    let make = document.getElementById("make").value;
+    let model = document.getElementById("model").value;
+    let year = document.getElementById("year").value;
+    let doors = document.getElementById("doors").value;
+
+    const myCar = new Car(make, model, year, doors);
+
+    document.getElementById("output").innerHTML += 
+        myCar.displayDetails() + "<br>";
+}
+
+// 🔹 Demo Objects
+const car1 = new Car("Honda","City",2021,4);
+const car2 = new Car("Tesla","Model 3",2023,4);
+
+document.getElementById("output").innerHTML += car1.displayDetails() + "<br>";
+document.getElementById("output").innerHTML += car2.displayDetails() + "<br>";
+</script>
+
+</body>
+</html>

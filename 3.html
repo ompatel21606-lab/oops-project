@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rectangle Calculator</title>
+
+<style>
+    body{
+        font-family: Arial;
+        background:#f2f7ff;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .card{
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        width:320px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+        text-align:center;
+    }
+
+    input, button{
+        width:100%;
+        padding:10px;
+        margin:8px 0;
+        border-radius:6px;
+        border:1px solid #ccc;
+    }
+
+    button{
+        background:#ff6b00;
+        color:white;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    #result{
+        margin-top:15px;
+        background:#eee;
+        padding:10px;
+        border-radius:6px;
+        min-height:80px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Rectangle Calculator</h2>
+
+    <input type="number" id="width" placeholder="Enter Width">
+    <input type="number" id="height" placeholder="Enter Height">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+//  Rectangle Class
+class Rectangle {
+    constructor(width, height){
+        this.width = width;
+        this.height = height;
+    }
+
+    // Area Method
+    getArea(){
+        return this.width * this.height;
+    }
+
+    // Perimeter Method
+    getPerimeter(){
+        return 2 * (this.width + this.height);
+    }
+}
+
+function calculate(){
+    let w = Number(document.getElementById("width").value);
+    let h = Number(document.getElementById("height").value);
+
+    const rect = new Rectangle(w, h);
+
+    document.getElementById("result").innerHTML =
+        `Area: ${rect.getArea()} <br> Perimeter: ${rect.getPerimeter()}`;
+}
+
+//  Demo instance
+const demoRect = new Rectangle(10,5);
+console.log("Demo Area:", demoRect.getArea());
+console.log("Demo Perimeter:", demoRect.getPerimeter());
+</script>
+
+</body>
+</html>
